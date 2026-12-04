@@ -1,201 +1,81 @@
-"use client";
+import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 
-import { motion } from "framer-motion";
-import React, { useState } from "react";
+import PageShell from "@/components/PageShell";
+import ProjectGallery from "@/components/ProjectGallery";
+import Reveal from "@/components/Reveal";
+import Timeline from "@/components/work/Timeline";
+import { projects } from "@/data/projects";
+import { site } from "@/data/site";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-
-import { BsArrowUpRight, BsGithub } from "react-icons/bs";
-
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-
-import Link from "next/link";
-import Image from "next/image";
-import WorkSliderBtns from "@/components/WorkSliderBtns";
-
-const projects = [
-  {
-    num: "01",
-    category: "Full Stack Application",
-    title: "SafeStreets",
-    description:
-      "SafeStreets is an app that allows users to receive safer directions. SafeStreets allows the user to choose between three routes (Good, Ok, Bad).",
-    stack: [{ name: "Html 5" }, { name: "Css 3" }, { name: "Javascript" }],
-    image: "/assets/work/thumb1.png",
-    live: "https://devpost.com/software/safeside",
-    github: "https://github.com/sailanka02",
-  },
-  {
-    num: "02",
-    category: "Full Stack Application",
-    title: "SafeBet",
-    description:
-      "SafeBet is an app which targets college students and potential investors and developers to invest in an idea from day one in exchange for a share of the business by either offering services or money.",
-    stack: [{ name: "Next.js" }, { name: "Tailwind.css" }, { name: "Node.js" }],
-    image: "/assets/work/safebet.png",
-    live: "https://devpost.com/software/safebet-txnsqh",
-    github: "https://github.com/sailanka02/SafeBet",
-  },
-  {
-    num: "03",
-    category: "Data/ML Application",
-    title: "AI Stock Bot",
-    description:
-      "Developed an AI-driven stock trading bot that automatically analyzes market trends and executes trades based on predictive models. Technologies used include Python, Machine Learning algorithms, and API integration for real-time data analysis. Picture not available yet.",
-    stack: [{ name: "Next.js" }, { name: "Tailwind.css" }],
-    image: "/assets/work/stockbot.png",
-    live: "https://github.com/sailanka02/AIStockBot",
-    github: "https://github.com/sailanka02/AIStockBot",
-  },
-  {
-    num: "04",
-    category: "Full Stack Application",
-    title: "Portfolio Website",
-    description:
-      "Developed and deployed a portfolio website using React.js and for Next.js to display my experiences and projects. Designed and implemented interactive UI components, delivering a seamless user experience across devices and screen sizes.",
-    stack: [{ name: "Next.js" }, { name: "Tailwind.css" }],
-    image: "/assets/work/portpic.png",
-    live: "https://saiprashanthlanka.com",
-    github: "https://github.com/sailanka02/portfolio",
-  },
-  {
-    num: "05",
-    category: "Full Stack Application",
-    title: "WellMed File Watcher",
-    description:
-      "Developed a file-sharing application using ASP.NET for internal team use to increase efficiency. Allowed users with permissions to force file sharing without a Control-M request. Picture not available as its a privately used application",
-    stack: [{ name: "Next.js" }, { name: "Tailwind.css" }],
-    image: "/assets/work/wellmed.png",
-    live: "https://github.com/sailanka02/WellMedFileWatcher",
-    github: "https://github.com/sailanka02/WellMedFileWatcher",
-  },
-];
-
-const Work = () => {
-  const [project, setProject] = useState(projects[0]);
-
-  const handleSlideChange = (swiper) => {
-    // get current slide index
-    const currentIndex = swiper.activeIndex;
-    // update project state based on current slide index
-    setProject(projects[currentIndex]);
-  };
-
-  return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{
-        opacity: 1,
-        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
-      }}
-      className="min-h-[80vh] flex flex-col justify-center py-12 xl:px-0"
-    >
-      <div className="container mx-auto">
-        <div className="flex flex-col xl:flex-row xl:gap-[30px]">
-          <div className="w-full xl:w-[50%] xl:h-[460px] flex flex-col xl:justify-between order-2 xl:order-none">
-            <div className="flex flex-col gap-[30px] h-[50%]">
-              {/* outline num */}
-              <div className="text-8xl leading-none font-extrabold text-transparent text-outline">
-                {project.num}
-              </div>
-              {/* project category */}
-              <h2 className="text-[42px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">
-                {project.title}
-              </h2>
-              {/* project category */}
-              <h4 className="text-[20px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">
-                {project.category}
-              </h4>
-              {/* project description */}
-              <p className="text-white/60">{project.description}</p>
-              {/* stack */}
-              <ul className="flex gap-4">
-                {project.stack.map((item, index) => {
-                  return (
-                    <li key={index} className="text-xl text-accent">
-                      {item.name}
-                      {/* remove the last comma */}
-                      {index !== project.stack.length - 1 && ","}
-                    </li>
-                  );
-                })}
-              </ul>
-              {/* border */}
-              <div className="border border-white/20"></div>
-              {/* buttons */}
-              <div className="flex items-center gap-4">
-                {/* live project button */}
-                <Link href={project.live}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                        <BsArrowUpRight className="text-white text-3xl group-hover:text-accent" />
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Live project</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
-                {/* github project button */}
-                <Link href={project.github}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                        <BsGithub className="text-white text-3xl group-hover:text-accent" />
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Github repository</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="w-full xl:w-[50%]">
-            <Swiper
-              spaceBetween={30}
-              slidesPerView={1}
-              className="xl:h-[520px] mb-12"
-              onSlideChange={handleSlideChange}
-            >
-              {projects.map((project, index) => {
-                return (
-                  <SwiperSlide key={index} className="w-full">
-                    <div className="h-[460px] relative group flex justify-center items-center bg-pink-50/20">
-                      {/* overlay */}
-                      <div className="absolute top-0 bottom-0 w-full h-full bg-black/10 z-10"></div>
-                      {/* image */}
-                      <div className="relative w-full h-full">
-                        <Image
-                          src={project.image}
-                          fill
-                          className="object-cover"
-                          alt=""
-                        />
-                      </div>
-                    </div>
-                  </SwiperSlide>
-                );
-              })}
-              {/* slider buttons */}
-              <WorkSliderBtns
-                containerStyles="flex gap-2 absolute right-0 bottom-[calc(50%_-_22px)] xl:bottom-0 z-20 w-full justify-between xl:w-max xl:justify-none"
-                btnStyles="bg-accent hover:bg-accent-hover text-primary text-[22px] w-[44px] h-[44px] flex justify-center items-center transition-all"
-              />
-            </Swiper>
-          </div>
-        </div>
-      </div>
-    </motion.section>
-  );
+export const metadata = {
+  title: "Work",
+  description:
+    "Work experience and selected projects: AI tools, real-time apps and internal platforms.",
 };
 
-export default Work;
+export default function WorkPage() {
+  return (
+    <PageShell>
+      {/* experience */}
+      <section className="container">
+        <Reveal className="mb-16 flex flex-wrap items-end justify-between gap-6 xl:mb-24">
+          <div>
+            <p className="mb-6 font-mono text-xs tracking-[0.2em] text-accent uppercase">
+              (Experience)
+            </p>
+            <h1 className="font-display text-[clamp(3.5rem,8vw,8rem)] leading-[0.88] font-extrabold tracking-[-0.04em]">
+              Where I've <span className="text-gradient">worked.</span>
+            </h1>
+          </div>
+          <p className="font-mono text-sm text-muted">2023 → Present</p>
+        </Reveal>
+        <Timeline />
+      </section>
+
+      <ProjectGallery
+        projects={projects}
+        headingLevel="h3"
+        className="pt-32 pb-24 xl:pt-48 xl:pb-32"
+        intro={
+          <>
+            <p className="mb-6 font-mono text-xs tracking-[0.2em] text-accent uppercase">
+              (Projects · {String(projects.length).padStart(2, "0")})
+            </p>
+            <h2 className="font-display text-[clamp(3rem,6.5vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
+              Selected <span className="text-gradient">projects.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg text-muted">
+              AI tools, real-time apps and internal platforms. Swipe through and
+              pick one to read how it was built.
+            </p>
+          </>
+        }
+        outro={
+          <>
+            <p className="font-display text-4xl leading-tight font-bold tracking-tight xl:text-5xl">
+              Want the full picture?
+            </p>
+            <div className="flex flex-col items-start gap-3">
+              <a
+                href={site.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 font-semibold text-primary transition-colors hover:bg-accent"
+              >
+                Résumé <FiDownload />
+              </a>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-muted transition-colors hover:text-ink"
+              >
+                More on GitHub <FiArrowUpRight />
+              </a>
+            </div>
+          </>
+        }
+      />
+    </PageShell>
+  );
+}
