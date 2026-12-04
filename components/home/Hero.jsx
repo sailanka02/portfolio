@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion, useScroll, useTransform } from "motion/react";
@@ -15,9 +16,15 @@ import { site } from "@/data/site";
 gsap.registerPlugin(useGSAP);
 
 const lines = [
-  { text: "Building", className: "" },
-  { text: "secure,", className: "text-accent" },
-  { text: "scalable systems.", className: "" },
+  { text: "Sai Prashanth", className: "" },
+  { text: "Lanka.", className: "text-accent" },
+];
+
+const facts = [
+  ["Focus", "AI/ML · Data · Backend"],
+  ["Certified", "Google Cloud ACE · AWS CCP"],
+  ["Education", "B.S. Electronics Eng., Texas A&M '25"],
+  ["Recognition", "Aggies Invent AI · 1st"],
 ];
 
 export default function Hero() {
@@ -53,42 +60,48 @@ export default function Hero() {
     >
       <HeroBackground />
 
-      <motion.div style={{ y, opacity }} className="container relative">
-        <div className="hero-fade mb-8 inline-flex items-center gap-3 rounded-full border border-line bg-surface/60 py-1.5 pr-4 pl-2 text-xs text-muted backdrop-blur-md xl:mb-10">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
-          </span>
-          Open to new opportunities
-        </div>
-
-        <h1 className="font-display text-[clamp(3.25rem,11.5vw,11rem)] leading-[0.88] font-extrabold tracking-[-0.045em]">
-          {lines.map((line) => (
-            <span key={line.text} className="block overflow-hidden pb-[0.06em]">
-              <SplitText
-                text={line.text}
-                className={line.className}
-                charClassName="hero-char"
-              />
+      <motion.div
+        style={{ y, opacity }}
+        className="relative container grid gap-12 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-end xl:gap-20"
+      >
+        <div>
+          <div className="hero-fade mb-8 inline-flex items-center gap-3 rounded-full border border-line bg-surface/60 py-1.5 pr-4 pl-2 text-xs text-muted backdrop-blur-md xl:mb-10">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
             </span>
-          ))}
-        </h1>
+            Software Engineer at Macy's Tech
+          </div>
 
-        <div className="mt-10 grid gap-8 xl:mt-14 xl:grid-cols-[1fr_auto] xl:items-end">
-          <p className="hero-fade max-w-xl text-lg leading-relaxed text-muted xl:text-xl">
-            I'm <span className="text-ink">{site.name}</span>, a software
-            engineer working across AI, cloud, security and full-stack.
-            Previously at{" "}
-            <span className="text-ink">True Frontier</span>,{" "}
-            <span className="text-ink">Macy's Tech</span> and{" "}
-            <span className="text-ink">UnitedHealth Group</span>.
-          </p>
+          <h1 className="font-display text-[clamp(2.5rem,9vw,7.5rem)] leading-[0.9] xl:text-[min(6.75vw,7.5rem)] font-extrabold tracking-[-0.045em]">
+            {lines.map((line) => (
+              <span key={line.text} className="block overflow-hidden pb-[0.06em] whitespace-nowrap">
+                <SplitText text={line.text} className={line.className} charClassName="hero-char" />
+              </span>
+            ))}
+          </h1>
 
-          <div className="hero-fade flex flex-wrap items-center gap-4">
+          <div className="hero-fade mt-8 flex max-w-2xl flex-col gap-4 text-lg leading-relaxed text-muted xl:mt-10">
+            <p>
+              I'm a software engineer at <span className="text-ink">Macy's Tech</span>, where
+              I'm the primary engineer on two enterprise ML models used by the Marketing, Paid
+              Media, Direct Mail and Merchandising teams. I run their training and scoring
+              pipelines on Vertex AI, PySpark and BigQuery, and automate the data work around
+              them.
+            </p>
+            <p>
+              Before that I built a RAG-based scam-detection system at{" "}
+              <span className="text-ink">True Frontier</span> and an internal file-sharing
+              platform at <span className="text-ink">UnitedHealth Group</span>. I studied
+              Electronics Engineering at <span className="text-ink">Texas A&M</span>.
+            </p>
+          </div>
+
+          <div className="hero-fade mt-8 flex flex-wrap items-center gap-4">
             <Magnetic>
               <TransitionLink
                 href="/work"
-                className="group inline-flex items-center gap-3 rounded-full bg-linear-to-r from-accent via-accent-2 to-accent-3 px-7 py-4 font-semibold text-primary shadow-[0_10px_40px_-10px_rgb(249_115_22/0.7)] transition-shadow duration-500 hover:shadow-[0_14px_50px_-8px_rgb(249_115_22/0.9)]"
+                className="group inline-flex items-center gap-3 rounded-full bg-linear-to-r from-accent via-accent-2 to-accent-3 px-7 py-4 font-semibold text-primary shadow-[0_10px_40px_-10px_color-mix(in_oklab,var(--color-accent-2)_70%,transparent)] transition-shadow duration-500 hover:shadow-[0_14px_50px_-8px_color-mix(in_oklab,var(--color-accent-2)_90%,transparent)]"
               >
                 See my work
                 <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -108,7 +121,29 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-fade mt-14 flex items-center justify-end border-t sm:justify-between border-line pt-6 font-mono text-xs tracking-[0.18em] text-muted uppercase xl:mt-20">
+        {/* photo + quick facts */}
+        <div className="hero-fade flex flex-col gap-6 sm:flex-row sm:items-end xl:flex-col xl:items-stretch">
+          <div className="group relative aspect-square w-full max-w-[340px] shrink-0 overflow-hidden rounded-3xl border border-line bg-surface sm:w-60 xl:w-full">
+            <Image
+              src="/assets/sai-lanka-headshot.jpg"
+              alt={`Portrait of ${site.name}`}
+              fill
+              priority
+              sizes="(min-width: 75rem) 340px, (min-width: 40rem) 240px, 100vw"
+              className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+            />
+          </div>
+          <dl className="w-full divide-y divide-line border-y border-line">
+            {facts.map(([term, value]) => (
+              <div key={term} className="flex justify-between gap-4 py-2.5 text-sm">
+                <dt className="text-muted">{term}</dt>
+                <dd className="text-right">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="hero-fade flex items-center justify-end border-t border-line pt-6 font-mono text-xs tracking-[0.18em] text-muted uppercase sm:justify-between xl:col-span-2">
           <span className="hidden sm:inline">{site.tagline}</span>
           <span className="flex items-center gap-2">
             Scroll

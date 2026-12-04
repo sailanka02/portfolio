@@ -1,26 +1,36 @@
 export const experience = [
   {
+    company: "Macy's Tech",
+    role: "Software Engineer",
+    period: "May 2025 – Present",
+    year: "2025",
+    points: [
+      "Own and enhance 2 enterprise ML models used by Marketing, Paid Media, Direct Mail and Merchandising teams, as the primary engineer for production support, troubleshooting and feature development.",
+      "Manage training and scoring pipelines for customer propensity models that predict purchase likelihood, expected spend and preferred purchasing channel, generating predictions for 1M+ customers across 50+ annual retail events.",
+      "Develop and maintain ML workflows on Vertex AI, PySpark, BigQuery, GCS and Python for model training, scoring, deployment and production support.",
+      "Built a fully automated Monthly Replenishment pipeline with Python, BigQuery, GCS and Control-M, cutting a 3–4 hour manual process to under 10 minutes while analyzing purchasing patterns across 10K+ products.",
+    ],
+  },
+  {
     company: "True Frontier Inc.",
-    role: "Junior Full Stack Developer",
+    role: "Full Stack Developer Intern",
     period: "Aug 2024 – May 2025",
     year: "2024",
     points: [
-      "Developed an AI-powered scam detection bot using Retrieval Augmented Generation (RAG), VOIP and Whisper to intercept and transcribe 100+ mocked scam calls.",
-      "Designed the bot to generate victim-like speech patterns and reduced average processing latency by 2 seconds per request.",
-      "Engineered a RAG and transformer-based NLP pipeline that detects scam patterns with 85% accuracy, using Marqo vector search across 50k+ keywords, emotional tones and behavioral indicators.",
-      "Deployed a Flask analytics dashboard for real-time scam metrics on Google Cloud and a Raspberry Pi prototype, cutting manual monitoring time by 70%.",
+      "Engineered an NLP pipeline reaching 85% detection accuracy using RAG, transformer models and Marqo vector search across 50k+ behavioral and linguistic scam indicators.",
+      "Built a voice-based scam detection platform using VOIP, Whisper and retrieval-augmented inference to process and analyze 100+ simulated scam calls, reducing inference latency by 2 seconds per request.",
+      "Developed and deployed a Flask analytics dashboard on Google Cloud Platform with real-time scam metrics and alerts, reducing manual monitoring by 70%.",
     ],
   },
   {
     company: "Macy's Tech",
-    role: "Developer Intern",
+    role: "Software Engineer Intern",
     period: "Jun 2024 – Aug 2024",
     year: "2024",
     points: [
-      "Increased automated test coverage from 70% to 90% across 2 Java-based delivery systems with SonarQube and Jenkins pipelines.",
-      "Developed and maintained 200+ Java and JSON test cases across critical delivery workflows.",
-      "Deployed tests to production servers, reducing regression bugs by 20%.",
-      "Used Mockito and assertion libraries to validate business logic and edge cases at scale.",
+      "Increased automated test coverage from 70% to 90% across 2 Java-based delivery systems using SonarQube, Jenkins and 200+ Java & JSON test cases.",
+      "Validated critical business logic and edge cases with Mockito and assertion frameworks across production delivery workflows.",
+      "Deployed automated tests to production environments, reducing regression defects by 20% and improving system stability.",
     ],
   },
   {
@@ -30,99 +40,81 @@ export const experience = [
     year: "2023",
     points: [
       "Developed a secure ASP.NET file-sharing platform used daily by 50+ employees, cutting file transfer time by 80%.",
-      "Located and resolved issues in 20+ SSIS packages and SQL Server jobs that run customer data pipelines.",
-      "Resolved 75+ ServiceNow tickets, coordinating across teams to meet SLA targets.",
-    ],
-  },
-  {
-    company: "Cepheid",
-    role: "Project Management / Gov Intern",
-    period: "May 2022 – Aug 2022",
-    year: "2022",
-    points: [],
-  },
-  {
-    company: "LAK Technologies",
-    role: "Cloud Resources Intern",
-    period: "Jan 2019 – Jan 2022",
-    year: "2019",
-    points: [
-      "Installed and configured applications on AWS EC2 instances for performance and scalability.",
-      "Configured and managed storage on AWS S3 for secure, efficient data management.",
-      "Worked with IT consultants on project execution and generated their timesheets.",
+      "Located and resolved issues in 20+ SSIS packages and SQL Server jobs to keep customer data pipelines reliable.",
+      "Resolved 75+ ServiceNow tickets, coordinating across teams to meet SLAs and maintain delivery velocity.",
     ],
   },
 ];
 
 export const services = [
   {
-    title: "AI & Machine Learning",
+    title: "Machine Learning in Production",
     description:
-      "RAG pipelines, transformer-based NLP and LLM-powered tools, from a scam-detection bot to an AI code search engine.",
-    tags: ["RAG", "NLP", "Whisper", "GPT-4", "Pandas"],
+      "Training, scoring and supporting ML models that marketing and merchandising teams rely on, from pipeline to deployment to production support.",
+    tags: ["Vertex AI", "PySpark", "BigQuery", "Scikit-Learn"],
   },
   {
-    title: "Full-stack Development",
+    title: "Data Pipelines & Automation",
     description:
-      "Production web apps end to end: React and Next.js frontends, Python, Java and .NET backends, and real-time collaboration.",
-    tags: ["Next.js", "FastAPI", "ASP.NET", "Flask", "WebSockets"],
+      "Turning slow, manual processes into automated pipelines, like a 3–4 hour monthly job that now runs in under 10 minutes.",
+    tags: ["Python", "BigQuery", "GCS", "Dataproc", "Control-M"],
   },
   {
-    title: "Cloud & DevOps",
+    title: "AI & Retrieval",
     description:
-      "Deploying and running services on AWS and Google Cloud, containerizing with Docker and automating tests in CI.",
-    tags: ["AWS", "GCP", "Docker", "Jenkins", "SonarQube"],
+      "RAG, transformers and vector search: a scam-detection pipeline at 85% accuracy and a semantic code search engine.",
+    tags: ["RAG", "Transformers", "Whisper", "Marqo", "GPT-4"],
   },
   {
-    title: "Cybersecurity",
+    title: "Backend & Full-stack",
     description:
-      "Security-minded engineering, from secure internal file sharing to detecting scam calls in real time.",
-    tags: ["Secure design", "Fraud detection", "Networking"],
+      "APIs and web apps end to end: FastAPI and Flask services, React and Next.js frontends, containerized with Docker.",
+    tags: ["FastAPI", "Flask", "Next.js", "React", "Docker"],
   },
 ];
 
 export const skills = [
   {
     group: "Languages",
-    items: ["Python", "Java", "C#", "C++", "C", "JavaScript", "SQL", "Swift", "HTML/CSS", "Assembly"],
+    items: ["Python", "Java", "JavaScript", "C++", "C#", "SQL", "Swift", "HTML/CSS", "C", "Assembly"],
   },
   {
-    group: "Frameworks",
-    items: ["React", "Next.js", "FastAPI", "Flask", "ASP.NET", "Node.js", "Tailwind CSS"],
+    group: "AI/ML & Data",
+    items: ["PySpark", "Pandas", "NumPy", "Scikit-Learn", "RAG", "Transformers", "Whisper", "Marqo", "Model Training & Scoring"],
   },
   {
-    group: "AI & Data",
-    items: ["RAG", "Transformers", "Whisper", "Marqo", "Pandas", "NumPy", "Matplotlib", "BeautifulSoup"],
+    group: "Cloud & Data Platforms",
+    items: ["GCP", "Vertex AI", "BigQuery", "GCS", "Dataproc", "AWS", "Docker", "Firebase"],
   },
   {
-    group: "Cloud & DevOps",
-    items: ["AWS", "Google Cloud", "Docker", "Jenkins", "SonarQube", "Firebase", "Git", "GitLab"],
+    group: "Web & Backend",
+    items: ["React.js", "Next.js", "FastAPI", "Flask"],
   },
   {
-    group: "Data & Testing",
-    items: ["SQL Server", "SSIS", "MongoDB", "SQLite", "Mockito", "Selenium", "Postman"],
+    group: "Tools",
+    items: ["GitHub", "GitLab", "Jenkins", "SonarQube", "Dynatrace", "Control-M", "Postman", "ServiceNow", "VS Code", "MATLAB", "Xcode"],
   },
 ];
 
 export const education = {
   school: "Texas A&M University",
-  degree: "B.S. in Electrical Engineering",
+  degree: "B.S. in Electronics Engineering",
+  focus: "Software & Systems focused",
   period: "Aug 2021 – May 2025",
   coursework: [
     "Data Structures & Algorithms",
     "Discrete Structures for Computing",
     "Program Design & Concepts",
-    "Embedded Systems Software",
+    "Embedded Systems Software Development",
     "Microcontroller Architecture",
     "OS & Computer Systems",
   ],
 };
 
 export const certifications = [
+  "Google Cloud Associate Cloud Engineer",
   "AWS Certified Cloud Practitioner",
-  "Full-Stack Developer Certification",
-  "Python Machine Learning Certification",
-  "ASP.NET Certification",
+  "Andrew Ng Machine Learning Specialization",
 ];
 
 export const awards = [

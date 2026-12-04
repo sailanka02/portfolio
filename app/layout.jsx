@@ -13,7 +13,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 const description =
-  "Software engineer working across cloud, cybersecurity, full-stack development and data. Previously at Macy's Tech and UnitedHealth Group.";
+  "Software engineer working on AI/ML, data platforms and backend systems. Currently at Macy's Tech; previously True Frontier and UnitedHealth Group.";
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -33,7 +33,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0a0908",
+  themeColor: "#0b0c0e",
 };
 
 export default function RootLayout({ children }) {

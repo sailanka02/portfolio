@@ -10,7 +10,7 @@ const animations = {
 };
 
 // Wraps every page so route changes animate with the View Transitions API.
-export default function PageShell({ children, className, padTop = true, showFooterCta = true }) {
+export default function PageShell({ children, className, padTop = true, showFooterCta = false }) {
   return (
     <ViewTransition enter={animations} exit={animations} default="none">
       <div className="flex min-h-svh flex-col">

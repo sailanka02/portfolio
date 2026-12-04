@@ -2,7 +2,7 @@ export const site = {
   name: "Sai Prashanth Lanka",
   shortName: "Sai Lanka",
   role: "Software Engineer",
-  tagline: "AI · Cloud · Security · Full-stack",
+  tagline: "AI/ML · Data Platforms · Backend",
   email: "saip.lanka02@gmail.com",
   phone: "+1 (972) 469-2323",
   phoneHref: "tel:+19724692323",
@@ -21,28 +21,10 @@ export const navLinks = [
   { name: "contact", path: "/contact" },
 ];
 
-export const techStack = [
-  "Python",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "FastAPI",
-  "Java",
-  "C#",
-  "ASP.NET",
-  "SQL",
-  "Docker",
-  "AWS",
-  "Google Cloud",
-  "RAG",
-  "Pandas",
-  "Jenkins",
-];
-
 // real numbers from work on the résumé
 export const stats = [
+  { value: 1, suffix: "M+", label: "Customers scored by ML models I own at Macy's Tech" },
+  { value: 10, suffix: "K+", label: "Products analyzed by my replenishment pipeline, now under 10 min instead of 3–4 hours" },
   { value: 85, suffix: "%", label: "Scam-detection accuracy from a RAG + NLP pipeline" },
-  { value: 90, suffix: "%", label: "Test coverage at Macy's Tech, up from 70%" },
-  { value: 80, suffix: "%", label: "Faster file transfers with my ASP.NET platform" },
-  { value: 50, suffix: "+", label: "Employees using that platform every day" },
+  { value: 90, suffix: "%", label: "Test coverage across 2 delivery systems, up from 70%" },
 ];

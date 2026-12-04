@@ -24,7 +24,7 @@ export default function Footer({ showCta = true }) {
     <footer className="relative mt-16 overflow-hidden border-t border-line">
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(249_115_22/0.18),transparent)]"
+        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent-2)_18%,transparent),transparent)]"
       />
       <div className="container relative py-20 xl:py-28">
         {showCta && (

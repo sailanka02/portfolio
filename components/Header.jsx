@@ -169,7 +169,7 @@ export default function Header() {
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-1/4 -right-1/4 h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgb(245_158_11/0.25),transparent_65%)]"
+              className="pointer-events-none absolute -top-1/4 -right-1/4 h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent)_25%,transparent),transparent_65%)]"
             />
             <nav className="relative flex flex-1 flex-col justify-center gap-2">
               {navLinks.map((link, i) => (

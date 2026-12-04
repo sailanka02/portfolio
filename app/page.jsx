@@ -1,18 +1,19 @@
 import PageShell from "@/components/PageShell";
 import Hero from "@/components/home/Hero";
-import Marquee from "@/components/home/Marquee";
-import About from "@/components/home/About";
 import Stats from "@/components/home/Stats";
+import GitHubLive from "@/components/home/GitHubLive";
 import SelectedWork from "@/components/home/SelectedWork";
+import { getGitHubData } from "@/lib/github";
 
-export default function Home() {
+export default async function Home() {
+  const github = await getGitHubData();
+
   return (
-    <PageShell padTop={false}>
+    <PageShell padTop={false} showFooterCta>
       <Hero />
-      <Marquee />
-      <About />
       <Stats />
       <SelectedWork />
+      {github && <GitHubLive initial={github} />}
     </PageShell>
   );
 }

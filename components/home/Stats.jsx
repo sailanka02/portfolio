@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { animate, useInView } from "motion/react";
 import { stats } from "@/data/site";
 
-function Counter({ value, suffix }) {
+function Counter({ value, prefix = "", suffix }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-15% 0px" });
 
@@ -14,14 +14,15 @@ function Counter({ value, suffix }) {
       duration: 1.4,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = `${Math.round(v)}${suffix}`;
+        if (ref.current) ref.current.textContent = `${prefix}${Math.round(v)}${suffix}`;
       },
     });
     return () => controls.stop();
-  }, [inView, value, suffix]);
+  }, [inView, value, prefix, suffix]);
 
   return (
     <span ref={ref} className="tabular-nums">
+      {prefix}
       {value}
       {suffix}
     </span>
@@ -30,7 +31,7 @@ function Counter({ value, suffix }) {
 
 export default function Stats() {
   return (
-    <section className="container">
+    <section className="container pt-20 xl:pt-28">
       <dl className="grid grid-cols-2 border-y border-line xl:grid-cols-4">
         {stats.map((stat, i) => (
           <div
@@ -42,7 +43,7 @@ export default function Stats() {
             } ${i < 2 ? "border-b border-line xl:border-b-0" : ""}`}
           >
             <dd className="order-1 font-display text-6xl font-extrabold tracking-tighter xl:text-8xl">
-              <Counter value={stat.value} suffix={stat.suffix} />
+              <Counter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
             </dd>
             <dt className="order-2 text-sm text-muted">{stat.label}</dt>
           </div>

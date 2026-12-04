@@ -33,12 +33,12 @@ export default function HeroBackground() {
       className="pointer-events-none absolute inset-0 overflow-hidden [--mx:70%] [--my:30%]"
     >
       {/* gradient blobs */}
-      <div className="absolute -top-[20%] -left-[10%] h-[80vh] w-[80vh] animate-blob-a rounded-full bg-[radial-gradient(closest-side,rgb(245_158_11/0.55),transparent)] will-change-transform" />
-      <div className="absolute top-[10%] -right-[15%] h-[90vh] w-[90vh] animate-blob-b rounded-full bg-[radial-gradient(closest-side,rgb(239_68_68/0.38),transparent)] will-change-transform" />
-      <div className="absolute -bottom-[30%] left-[25%] h-[85vh] w-[85vh] animate-blob-c rounded-full bg-[radial-gradient(closest-side,rgb(249_115_22/0.42),transparent)] will-change-transform" />
+      <div className="absolute -top-[20%] -left-[10%] h-[80vh] w-[80vh] animate-blob-a rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent)_55%,transparent),transparent)] will-change-transform" />
+      <div className="absolute top-[10%] -right-[15%] h-[90vh] w-[90vh] animate-blob-b rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent-3)_38%,transparent),transparent)] will-change-transform" />
+      <div className="absolute -bottom-[30%] left-[25%] h-[85vh] w-[85vh] animate-blob-c rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent-2)_42%,transparent),transparent)] will-change-transform" />
 
       {/* pointer spotlight */}
-      <div className="absolute inset-0 bg-[radial-gradient(600px_circle_at_var(--mx)_var(--my),rgb(251_191_36/0.14),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(600px_circle_at_var(--mx)_var(--my),color-mix(in_oklab,var(--color-accent-hover)_14%,transparent),transparent_60%)]" />
 
       {/* grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_75%)] bg-size-[72px_72px]" />

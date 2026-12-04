@@ -18,7 +18,7 @@ export default function ServiceCard({ index, service }) {
       onPointerMove={onMove}
       className="group relative h-full overflow-hidden rounded-3xl border border-line bg-surface p-8 xl:p-10"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--x)_var(--y),rgb(245_158_11/0.14),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--x)_var(--y),color-mix(in_oklab,var(--color-accent)_14%,transparent),transparent_60%)]" />
       <div className="relative flex h-full flex-col">
         <span className="font-mono text-sm text-accent">0{index + 1}</span>
         <h3 className="mt-10 font-display text-3xl leading-tight font-bold tracking-tight xl:text-4xl">

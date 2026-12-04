@@ -146,7 +146,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="group inline-flex items-center gap-3 rounded-full bg-linear-to-r from-accent via-accent-2 to-accent-3 px-8 py-4 font-semibold text-primary shadow-[0_10px_40px_-10px_rgb(249_115_22/0.7)] transition-opacity disabled:opacity-60"
+              className="group inline-flex items-center gap-3 rounded-full bg-linear-to-r from-accent via-accent-2 to-accent-3 px-8 py-4 font-semibold text-primary shadow-[0_10px_40px_-10px_color-mix(in_oklab,var(--color-accent-2)_70%,transparent)] transition-opacity disabled:opacity-60"
             >
               {status === "sending" ? "Sending..." : "Send message"}
               <FiArrowRight className="transition-transform group-hover:translate-x-1" />

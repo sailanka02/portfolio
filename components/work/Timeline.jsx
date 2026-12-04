@@ -16,7 +16,7 @@ export default function Timeline() {
 
   return (
     <div ref={ref} className="relative">
-      {/* track + amber fill */}
+      {/* track + accent fill */}
       <div className="absolute top-2 bottom-2 left-[7px] w-0.5 bg-line md:left-[207px]">
         <motion.div
           style={{ scaleY: fill }}
@@ -27,13 +27,13 @@ export default function Timeline() {
       <ol className="flex flex-col gap-16 xl:gap-20">
         {experience.map((job) => (
           <li
-            key={job.company}
+            key={`${job.company}-${job.period}`}
             className="relative grid gap-3 pl-10 md:grid-cols-[180px_1fr] md:gap-14 md:pl-0"
           >
             {/* dot */}
             <motion.span
-              initial={{ scale: 0.6, backgroundColor: "#1c1916" }}
-              whileInView={{ scale: 1, backgroundColor: "#f59e0b" }}
+              initial={{ scale: 0.6, backgroundColor: "#1c1d21" }}
+              whileInView={{ scale: 1, backgroundColor: "#00ff99" }}
               viewport={{ margin: "0px 0px -35% 0px" }}
               transition={{ duration: 0.4 }}
               className="absolute top-1.5 left-0 h-[15px] w-[15px] rounded-full border-2 border-primary ring-1 ring-line md:left-[201px]"

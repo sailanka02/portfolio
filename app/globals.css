@@ -6,20 +6,20 @@
 /* ------------------------------------------------------------------ */
 @theme {
   /* surfaces */
-  --color-primary: #0a0908; /* page background (warm near-black) */
-  --color-surface: #141210;
-  --color-surface-2: #1c1916;
+  --color-primary: #0b0c0e; /* page background (near-black) */
+  --color-surface: #141518;
+  --color-surface-2: #1c1d21;
   --color-line: rgb(255 255 255 / 0.08);
 
   /* text */
-  --color-ink: #f5f1ea;
-  --color-muted: #a39e95;
+  --color-ink: #f4f4f5;
+  --color-muted: #a1a1aa;
 
-  /* accent: amber → orange → red */
-  --color-accent: #f59e0b;
-  --color-accent-hover: #fbbf24;
-  --color-accent-2: #f97316;
-  --color-accent-3: #ef4444;
+  /* accent: signature green → teal */
+  --color-accent: #00ff99;
+  --color-accent-hover: #00e187;
+  --color-accent-2: #00e5b0;
+  --color-accent-3: #00c2c7;
 
   /* type */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -33,16 +33,10 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --animate-marquee: marquee 40s linear infinite;
   --animate-blob-a: blob-a 22s ease-in-out infinite alternate;
   --animate-blob-b: blob-b 26s ease-in-out infinite alternate;
   --animate-blob-c: blob-c 30s ease-in-out infinite alternate;
 
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
   @keyframes blob-a {
     to {
       transform: translate3d(18vw, 12vh, 0) scale(1.15);

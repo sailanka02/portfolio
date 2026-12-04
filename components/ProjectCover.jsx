@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 const gradients = [
   "from-accent via-accent-2 to-accent-3",
   "from-accent-3 via-accent-2 to-accent",
-  "from-accent-2 via-accent-3 to-[#7c2d12]",
+  "from-accent-2 via-accent-3 to-[#064e3b]",
 ];
 
 // Screenshot if the project has one, otherwise a generated typographic cover.

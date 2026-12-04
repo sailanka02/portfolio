@@ -20,7 +20,7 @@ const links = [
 
 export default function ContactPage() {
   return (
-    <PageShell showFooterCta={false}>
+    <PageShell>
       <section className="container grid gap-20 xl:grid-cols-[1fr_1.1fr] xl:gap-24">
         <div className="flex flex-col">
           <Reveal>
