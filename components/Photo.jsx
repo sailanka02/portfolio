@@ -23,11 +23,10 @@ const Photo = () => {
         >
           <Image
             src="/assets/photo.png"
-            
             priority
             quality={100}
             fill
-            alt=""
+            alt="Sai Prashanth Lanka"
             className="object-contain"
           />
         </motion.div>

@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { FiDownload } from "react-icons/fi";
 
-
 // components
 import Social from "@/components/Social";
 import Photo from "@/components/Photo";
@@ -24,14 +23,21 @@ const Home = () => {
             </p>
             {/* btn and socials */}
             <div className="flex flex-col xl:flex-row items-center gap-8">
-            <a href="/assets/SAI_LANKA_RESUME.pdf" target="_blank"><Button
-                variant="outline"
-                size="lg"
-                className="uppercase flex items-center gap-2"
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="uppercase flex items-center gap-2"
+            >
+              <a
+                href="/assets/SAI_LANKA_RESUME.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Download CV
                 <FiDownload className="text-xl" />
-              </Button></a>
+              </a>
+            </Button>
               <div className="mb-8 xl:mb-0">
                 <Social
                   containerStyles="flex gap-6"

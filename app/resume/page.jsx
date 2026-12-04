@@ -14,14 +14,21 @@ import {
   FaGithub,
   FaGitlab,
   FaAws,
-  FaMicrosoft
+  FaMicrosoft,
 } from "react-icons/fa";
 
 import { DiGoogleCloudPlatform } from "react-icons/di";
 
 import { VscVscodeInsiders } from "react-icons/vsc";
 
-import {SiPandas, SiTailwindcss, SiNextdotjs, SiCplusplus, SiCsharp, SiC} from "react-icons/si";
+import {
+  SiPandas,
+  SiTailwindcss,
+  SiNextdotjs,
+  SiCplusplus,
+  SiCsharp,
+  SiC,
+} from "react-icons/si";
 
 // about data
 const about = {
@@ -101,7 +108,6 @@ const education = {
   description:
     "Education in multiple fields, including computer science, electronics engineering, data engineering and cloud computing.",
   items: [
-
     {
       institution: "Codecademy",
       degree: "Full-Stack Developer Track",
@@ -134,9 +140,8 @@ const education = {
 const skills = {
   title: "My skills",
   description:
-  "Experience and proficiency in multiple programming languages, frameworks, and tools. Proficient in front-end and back-end development, cloud computing, and data engineering."
-  ,
-    skillList: [
+    "Experience and proficiency in multiple programming languages, frameworks, and tools. Proficient in front-end and back-end development, cloud computing, and data engineering.",
+  skillList: [
     {
       icon: <FaHtml5 />,
       name: "html 5",
@@ -203,7 +208,7 @@ const skills = {
     },
     {
       icon: <DiGoogleCloudPlatform />,
-        name: "google cloud",
+      name: "google cloud",
     },
     {
       icon: <FaAws />,
@@ -218,15 +223,13 @@ const skills = {
       name: "git",
     },
     {
-        icon: <FaGithub />,
-        name: "github",
+      icon: <FaGithub />,
+      name: "github",
     },
     {
-        icon: <FaGitlab />,
-        name: "gitlab",
+      icon: <FaGitlab />,
+      name: "gitlab",
     },
-
-
   ],
 };
 
@@ -253,6 +256,7 @@ const Resume = () => {
       className="min-h-[80vh] flex items-center justify-center py-12 xl:py-0"
     >
       <div className="container mx-auto">
+        <h1 className="sr-only">Resume</h1>
         <Tabs
           defaultValue="experience"
           className="flex flex-col xl:flex-row gap-[60px]"
@@ -339,13 +343,16 @@ const Resume = () => {
                     {skills.description}
                   </p>
                 </div>
-                <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 xl:gap-[30px]">
-                  {skills.skillList.map((skill, index) => {
-                    return (
-                      <li key={index}>
-                        <TooltipProvider delayDuration={100}>
+                <TooltipProvider delayDuration={100}>
+                  <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 xl:gap-[30px]">
+                    {skills.skillList.map((skill, index) => {
+                      return (
+                        <li key={index}>
                           <Tooltip>
-                            <TooltipTrigger className="w-full h-[150px] bg-[#232329] rounded-xl flex justify-center items-center group">
+                            <TooltipTrigger
+                              aria-label={skill.name}
+                              className="w-full h-[150px] bg-[#232329] rounded-xl flex justify-center items-center group"
+                            >
                               <div className="text-6xl group-hover:text-accent transition-all duration-300">
                                 {skill.icon}
                               </div>
@@ -354,11 +361,11 @@ const Resume = () => {
                               <p className="capitalize">{skill.name}</p>
                             </TooltipContent>
                           </Tooltip>
-                        </TooltipProvider>
-                      </li>
-                    );
-                  })}
-                </ul>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </TooltipProvider>
               </div>
             </TabsContent>
 

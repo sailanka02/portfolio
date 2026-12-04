@@ -3,11 +3,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import useWeb3Forms from "@web3forms/react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-
 
 import {
   Select,
@@ -19,7 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope, FaGithub } from "react-icons/fa";
 
 const info = [
   {
@@ -30,44 +27,56 @@ const info = [
   {
     icon: <FaEnvelope />,
     title: "Email",
-    description: "saip.lanka@gmail.com",
+    description: "saip.lanka02@gmail.com",
   },
   {
-    icon: <FaMapMarkerAlt />,
-    title: "Github",
+    icon: <FaGithub />,
+    title: "GitHub",
     description: "@sailanka02",
   },
 ];
 
 const Contact = () => {
   const [result, setResult] = useState("");
+  const [sending, setSending] = useState(false);
+
   async function handleSubmit(e) {
     e.preventDefault();
-    setResult("Sending....");
-    const response = await fetch("https://api.web3forms.com/submit", {
+    const form = e.target;
+    setSending(true);
+    setResult("Sending...");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify({
-            access_key: "989ad6db-7c7f-4619-b285-30821b7ffdfd",
-            name: e.target.name.value + " " + e.target.lastname.value,  
-            email: e.target.email.value,
-            phone: e.target.phone.value,
-            service: e.target.service.value,
-            message: e.target.message.value,
+          access_key: "989ad6db-7c7f-4619-b285-30821b7ffdfd",
+          name: `${form.firstname.value} ${form.lastname.value}`.trim(),
+          email: form.email.value,
+          phone: form.phone.value,
+          service: form.service.value,
+          message: form.message.value,
         }),
-    });
-   const result1 = await response.json();
-    if (result1.success) {
-      setResult("Form Submitted Successfully");
-      e.target.reset();
-    } else {
-      console.log("Error", result);
-      setResult(result1.message);
+      });
+      const data = await response.json();
+      if (data.success) {
+        setResult("Message sent successfully. Thanks for reaching out!");
+        form.reset();
+      } else {
+        console.error("Web3Forms error", data);
+        setResult(data.message || "Something went wrong. Please try again.");
+      }
+    } catch (err) {
+      console.error("Network error", err);
+      setResult("Network error. Please try again or email me directly.");
+    } finally {
+      setSending(false);
+    }
   }
-}
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -78,20 +87,24 @@ const Contact = () => {
       className="py-6"
     >
       <div className="container mx-auto">
+        <h1 className="sr-only">Contact</h1>
         <div className="flex flex-col xl:flex-row gap-[30px]">
           {/* form */}
-          <div className="xl:w-[54%] order-2 xl:order-none" >
-            <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl" onSubmit={handleSubmit}>
-              <h3 className="text-4xl text-accent">Lets work together</h3>
+          <div className="xl:w-[54%] order-2 xl:order-none">
+            <form
+              className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl"
+              onSubmit={handleSubmit}
+            >
+              <h3 className="text-4xl text-accent">Let&apos;s work together</h3>
               <p className="text-white/60">
                 Please reach out to me with any questions or opportunities. Hope to work with you soon!
               </p>
               {/* input */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input type="firstname" name="name" placeholder="First Name" />
-                <Input type="lastname" name="lastname" placeholder="Last Name" />
-                <Input type="email" name="email"placeholder="Email Address" />
-                <Input type="phone" name="phone" placeholder="Phone Number" />
+                <Input type="text" name="firstname" placeholder="First Name" autoComplete="given-name" required />
+                <Input type="text" name="lastname" placeholder="Last Name" autoComplete="family-name" />
+                <Input type="email" name="email" placeholder="Email Address" autoComplete="email" required />
+                <Input type="tel" name="phone" placeholder="Phone Number" autoComplete="tel" />
               </div>
               {/* select */}
               <Select name="service">
@@ -113,14 +126,17 @@ const Contact = () => {
               <Textarea
                 className="h-[200px]"
                 name="message"
+                required
                 placeholder="Type your message here."
               />
               {/* btn */}
-              <Button type="submit" size="md" className="max-w-40">
-                Send message
+              <Button type="submit" size="md" className="max-w-40" disabled={sending}>
+                {sending ? "Sending..." : "Send message"}
               </Button>
             </form>
-            <div>{result}</div>
+            <p className="mt-4 text-white/80" aria-live="polite">
+              {result}
+            </p>
           </div>
           {/* info */}
           <div className="flex-1 flex items-center xl:justify-end order-1 xl:order-none mb-8 xl:mb-0">
