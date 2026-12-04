@@ -1,25 +1,226 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
 
-@layer base {
-  body {
-    @apply font-primary bg-primary text-white leading-loose;
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* surfaces */
+  --color-primary: #0a0908; /* page background (warm near-black) */
+  --color-surface: #141210;
+  --color-surface-2: #1c1916;
+  --color-line: rgb(255 255 255 / 0.08);
+
+  /* text */
+  --color-ink: #f5f1ea;
+  --color-muted: #a39e95;
+
+  /* accent: amber → orange → red */
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
+  --color-accent-2: #f97316;
+  --color-accent-3: #ef4444;
+
+  /* type */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  --font-primary: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* breakpoints (kept from the original design) */
+  --breakpoint-lg: 60rem; /* 960px */
+  --breakpoint-xl: 75rem; /* 1200px */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-blob-a: blob-a 22s ease-in-out infinite alternate;
+  --animate-blob-b: blob-b 26s ease-in-out infinite alternate;
+  --animate-blob-c: blob-c 30s ease-in-out infinite alternate;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
   }
+  @keyframes blob-a {
+    to {
+      transform: translate3d(18vw, 12vh, 0) scale(1.15);
+    }
+  }
+  @keyframes blob-b {
+    to {
+      transform: translate3d(-16vw, -10vh, 0) scale(0.9);
+    }
+  }
+  @keyframes blob-c {
+    to {
+      transform: translate3d(-10vw, 14vh, 0) scale(1.2);
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant xl {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent) 0%,
+    var(--color-accent-2) 50%,
+    var(--color-accent-3) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-outline {
+  -webkit-text-stroke: 1px var(--color-ink);
+}
+
+@utility text-outline-hover {
+  -webkit-text-stroke: 1px var(--color-accent);
+}
+
+/* film-grain overlay; an inline SVG so there's no extra request */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply font-sans bg-primary text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-primary);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
   .h1 {
-    @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold;
+    @apply font-display text-[48px] xl:text-[80px] leading-[1.05] font-bold tracking-tight;
   }
   .h2 {
-    @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold;
+    @apply font-display text-[36px] xl:text-[48px] leading-[1.1] font-bold tracking-tight;
   }
   .h3 {
-    @apply text-[20px] xl:text-[24px] leading-[1.1] font-semibold;
+    @apply font-display text-[20px] xl:text-[24px] leading-[1.2] font-semibold;
   }
-  .text-outline {
-    -webkit-text-stroke: 1px #ffffff;
-  }
+}
 
-  .text-outline-hover {
-    -webkit-text-stroke: 1px #00ff99;
+/* initial state for JS-driven reveals (only when scripts run, so the
+   content is never hidden for no-JS visitors) */
+@media (scripting: enabled) {
+  .hero-char {
+    transform: translateY(115%);
+  }
+  .hero-fade {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ------------------------------------------------------------------ */
+/* Page transitions (React <ViewTransition> + View Transitions API)    */
+/* ------------------------------------------------------------------ */
+::view-transition {
+  pointer-events: none;
+}
+
+/* header stays put while pages change underneath it */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back),
+::view-transition-old(.page) {
+  animation: 220ms var(--ease-out-expo) both page-out;
+}
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back),
+::view-transition-new(.page) {
+  animation: 520ms var(--ease-out-expo) 120ms both page-in;
+}
+::view-transition-old(.nav-forward) {
+  --page-shift: -48px;
+}
+::view-transition-new(.nav-forward) {
+  --page-shift: 48px;
+}
+::view-transition-old(.nav-back) {
+  --page-shift: 48px;
+}
+::view-transition-new(.nav-back) {
+  --page-shift: -48px;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    translate: var(--page-shift, 0) -12px;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    translate: var(--page-shift, 0) 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
